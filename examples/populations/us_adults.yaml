@@ -1,0 +1,146 @@
+# A rough US adult population.
+#
+# The marginals below are approximate, rounded, and good enough to demonstrate
+# the tool. They are NOT a substitute for real census figures. Before you use
+# this for anything you care about, replace every number here with current
+# ACS or CPS marginals and put the citation in `source`.
+
+name: US adults (approximate)
+description: >
+  Illustrative marginals for the US adult population, used to demonstrate
+  stratified sampling, raking, and calibration. Numbers are rounded
+  approximations, not authoritative estimates.
+source: "Illustrative only. Replace with US Census ACS or CPS marginals."
+
+attributes:
+
+  age_band:
+    label: Age
+    levels:
+      "18-29": 0.21
+      "30-44": 0.25
+      "45-64": 0.32
+      "65+":   0.22
+
+  gender:
+    label: Gender
+    levels:
+      woman: 0.51
+      man:   0.49
+
+  education:
+    label: Education
+    levels:
+      high school or less:
+        share: 0.38
+        description: did not complete a four-year degree
+      some college:
+        share: 0.26
+        description: attended college, no bachelor's degree
+      bachelor's degree:
+        share: 0.22
+        description: completed a four-year degree
+      postgraduate:
+        share: 0.14
+        description: holds a master's, professional, or doctoral degree
+
+  region:
+    label: Region
+    levels:
+      Northeast: 0.17
+      Midwest:   0.21
+      South:     0.38
+      West:      0.24
+
+  income:
+    label: Household income
+    levels:
+      under $50k:
+        share: 0.38
+        description: often has little slack in the monthly budget
+      "$50k-$100k":
+        share: 0.30
+        description: comfortable but watches large purchases
+      over $100k:
+        share: 0.32
+        description: rarely constrained by price on everyday spending
+
+# Conditional distributions. Without these, every attribute is sampled
+# independently, and 65-year-olds would hold postgraduate degrees at exactly
+# the same rate as 30-year-olds. A conditioning attribute must be declared
+# above the attribute it conditions.
+#
+# One trap worth knowing about: conditional distributions have to reconcile
+# with the marginals above them. If you condition education on age for only
+# some age bands, the remaining bands fall back to the marginal, and the
+# panel's overall education split drifts away from the target. That drift is
+# real and `sample` will flag it, but it is your spec's fault rather than the
+# sampler's. Weighting to a marginal your own joint block contradicts is
+# worse than not weighting at all.
+#
+# So every age band is specified below, and the conditionals average back to
+# the marginals to within a quarter of a point. Check this whenever you edit
+# them: multiply each band's share by its age weight and sum down the column.
+joint:
+
+  # ── education by age ────────────────────────────────────────────────
+  - when: { age_band: "18-29" }
+    attribute: education
+    shares:
+      high school or less: 0.36
+      some college: 0.38          # still enrolled, degree not finished yet
+      bachelor's degree: 0.20
+      postgraduate: 0.06
+
+  - when: { age_band: "30-44" }
+    attribute: education
+    shares:
+      high school or less: 0.34
+      some college: 0.21
+      bachelor's degree: 0.28
+      postgraduate: 0.17
+
+  - when: { age_band: "45-64" }
+    attribute: education
+    shares:
+      high school or less: 0.38
+      some college: 0.25
+      bachelor's degree: 0.20
+      postgraduate: 0.17
+
+  - when: { age_band: "65+" }
+    attribute: education
+    shares:
+      high school or less: 0.45
+      some college: 0.22
+      bachelor's degree: 0.19
+      postgraduate: 0.14
+
+  # ── income by age ───────────────────────────────────────────────────
+  - when: { age_band: "18-29" }
+    attribute: income
+    shares:
+      under $50k: 0.52
+      "$50k-$100k": 0.30
+      over $100k: 0.18
+
+  - when: { age_band: "30-44" }
+    attribute: income
+    shares:
+      under $50k: 0.33
+      "$50k-$100k": 0.30
+      over $100k: 0.37
+
+  - when: { age_band: "45-64" }
+    attribute: income
+    shares:
+      under $50k: 0.28
+      "$50k-$100k": 0.29
+      over $100k: 0.43
+
+  - when: { age_band: "65+" }
+    attribute: income
+    shares:
+      under $50k: 0.46          # retirement income, mostly fixed
+      "$50k-$100k": 0.31
+      over $100k: 0.23

@@ -1,0 +1,145 @@
+# ============================================================================
+# THIS IS NOT A REAL SURVEY.
+#
+# Every number below was made up to give the example run something to
+# calibrate against. Do not cite it, quote it, or treat any figure here as a
+# fact about the United States.
+#
+# To do this for real, replace this file with results from a survey that
+# actually published crosstabs. Good free sources:
+#
+#   - Pew Research Center, "Datasets" (topline + demographic breaks, free)
+#   - ANES, American National Election Studies (full microdata)
+#   - General Social Survey (GSS), NORC
+#   - Federal Reserve SHED, Survey of Household Economics and Decisionmaking
+#   - Eurobarometer, for EU populations
+#
+# Two rules when you swap in real data:
+#
+#   1. Option labels here must match the survey file exactly. A mismatch is
+#      reported as a warning by `validate`, not silently zeroed.
+#   2. Subgroup keys must match your population spec's attribute names and
+#      level values, or the cell cannot be scored.
+# ============================================================================
+
+name: Fabricated demo results (NOT REAL DATA)
+description: >
+  Invented figures used only to demonstrate the calibration pipeline. Any
+  resemblance to real survey results is coincidental and unintended.
+source: "Fabricated for demonstration. Replace before drawing any conclusion."
+fielded: "n/a"
+
+results:
+
+  - question_id: fin_better_worse
+    n: 1500
+    shares:
+      Better off: 0.24
+      About the same: 0.38
+      Worse off: 0.35
+      Don't know: 0.03
+    by:
+      - subgroup: { age_band: "18-29" }
+        n: 310
+        shares:
+          Better off: 0.31
+          About the same: 0.34
+          Worse off: 0.32
+          Don't know: 0.03
+      - subgroup: { age_band: "65+" }
+        n: 340
+        shares:
+          Better off: 0.18
+          About the same: 0.45
+          Worse off: 0.34
+          Don't know: 0.03
+      - subgroup: { income: "under $50k" }
+        n: 560
+        shares:
+          Better off: 0.17
+          About the same: 0.33
+          Worse off: 0.46
+          Don't know: 0.04
+      - subgroup: { income: "over $100k" }
+        n: 480
+        shares:
+          Better off: 0.34
+          About the same: 0.42
+          Worse off: 0.22
+          Don't know: 0.02
+
+  - question_id: fin_year_ahead
+    n: 1500
+    shares:
+      Better off: 0.33
+      About the same: 0.40
+      Worse off: 0.22
+      Don't know: 0.05
+    by:
+      - subgroup: { age_band: "18-29" }
+        n: 310
+        shares:
+          Better off: 0.48
+          About the same: 0.33
+          Worse off: 0.15
+          Don't know: 0.04
+      - subgroup: { age_band: "65+" }
+        n: 340
+        shares:
+          Better off: 0.19
+          About the same: 0.52
+          Worse off: 0.24
+          Don't know: 0.05
+
+  - question_id: emergency_400
+    n: 1500
+    shares:
+      Pay with cash or savings: 0.63
+      Put it on a credit card and pay it off in full: 0.13
+      Put it on a credit card and carry the balance: 0.11
+      Borrow from family or friends: 0.06
+      I could not cover it right now: 0.07
+    by:
+      - subgroup: { income: "under $50k" }
+        n: 560
+        shares:
+          Pay with cash or savings: 0.44
+          Put it on a credit card and pay it off in full: 0.09
+          Put it on a credit card and carry the balance: 0.17
+          Borrow from family or friends: 0.15
+          I could not cover it right now: 0.15
+      - subgroup: { income: "over $100k" }
+        n: 480
+        shares:
+          Pay with cash or savings: 0.82
+          Put it on a credit card and pay it off in full: 0.13
+          Put it on a credit card and carry the balance: 0.04
+          Borrow from family or friends: 0.01
+          I could not cover it right now: 0.00
+      - subgroup: { education: "high school or less" }
+        n: 570
+        shares:
+          Pay with cash or savings: 0.51
+          Put it on a credit card and pay it off in full: 0.10
+          Put it on a credit card and carry the balance: 0.15
+          Borrow from family or friends: 0.11
+          I could not cover it right now: 0.13
+
+  - question_id: major_purchase
+    n: 1500
+    shares:
+      Good time: 0.27
+      Bad time: 0.51
+      Neither good nor bad: 0.17
+      Don't know: 0.05
+
+  # Deliberately left with a topline only, to show how the report handles a
+  # question that has partial ground truth.
+  - question_id: job_security
+    n: 1500
+    shares:
+      Not at all concerned: 0.31
+      Not very concerned: 0.30
+      Somewhat concerned: 0.22
+      Very concerned: 0.11
+      Not applicable: 0.06

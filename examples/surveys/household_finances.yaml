@@ -1,0 +1,68 @@
+# A short household finances survey.
+#
+# Question wording matters more than people expect. If you are calibrating
+# against a real published survey, copy its wording and its option labels
+# exactly, including the "don't know" and "prefer not to say" options. A
+# synthetic panel asked a cleaner version of the question will not match a
+# real panel asked the messy one, and you will misattribute that gap to the
+# model.
+
+name: Household Finances Pulse
+description: >
+  Five questions on personal financial condition and outlook, in the style of
+  a standard consumer sentiment tracker.
+source: "Illustrative wording, modeled on common consumer sentiment trackers."
+
+questions:
+
+  - id: fin_better_worse
+    text: >-
+      Would you say that you and your family are better off or worse off
+      financially than you were a year ago?
+    options:
+      - Better off
+      - About the same
+      - Worse off
+      - Don't know
+
+  - id: fin_year_ahead
+    text: >-
+      Looking ahead, do you think that a year from now you and your family
+      will be better off financially, worse off, or about the same as now?
+    options:
+      - Better off
+      - About the same
+      - Worse off
+      - Don't know
+
+  - id: emergency_400
+    text: >-
+      If you had an unexpected expense of $400, how would you pay for it?
+    options:
+      - Pay with cash or savings
+      - Put it on a credit card and pay it off in full
+      - Put it on a credit card and carry the balance
+      - Borrow from family or friends
+      - I could not cover it right now
+
+  - id: major_purchase
+    text: >-
+      Do you think now is a good time or a bad time to make a major household
+      purchase, such as an appliance or furniture?
+    options:
+      - Good time
+      - Bad time
+      - Neither good nor bad
+      - Don't know
+
+  - id: job_security
+    text: >-
+      How concerned are you that you or someone in your household could lose
+      a job in the next twelve months?
+    type: likert
+    options:
+      - Not at all concerned
+      - Not very concerned
+      - Somewhat concerned
+      - Very concerned
+      - Not applicable
