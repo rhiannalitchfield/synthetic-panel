@@ -1,6 +1,6 @@
 # synthetic-panel
 
-Build a synthetic survey panel from a declarative population spec, ask it questions, then **find out how wrong it is** by comparing it against a survey somebody already ran for real.
+Build a synthetic survey panel from a declarative population spec, ask it questions, then find out how wrong it is by comparing it against a survey somebody already ran for real.
 
 Spawning a few hundred LLM personas and polling them is easy, and every answer that comes back looks plausible. That is the problem. A synthetic panel produces confident, well-formatted, demographically-labeled numbers whether or not it has any relationship to the population it claims to represent, and nothing about the output tells you which case you are in.
 
